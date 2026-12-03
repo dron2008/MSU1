@@ -20,7 +20,7 @@ int main(void)
 
     if (f1 == NULL)
         return -1;
-    FILE *f2= fopen("input_data1.txt", "r");
+    f2= fopen("input_data1.txt", "r");
 
     if (f2 == NULL)
     {

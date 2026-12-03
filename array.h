@@ -4,9 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-
-#define eps 1.e-10
-
-int predmintions(FILE *f);
+double* scanarr();
 
 #endif

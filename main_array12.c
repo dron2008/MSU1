@@ -16,10 +16,11 @@ int main(void)
     double *arr3;
 
     FILE *f1 = fopen("input_data.txt", "r");
-    FILE *f2 = fopen("input_data1.txt", "r");
+    FILE *f2;
 
     if (f1 == NULL)
         return -1;
+    FILE *f2= fopen("input_data1.txt", "r");
 
     if (f2 == NULL)
     {
@@ -64,4 +65,5 @@ int main(void)
     free(arr3);
 
     return 0;
-}  
+} 
+

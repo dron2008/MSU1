@@ -15,7 +15,7 @@ int main(void)
         return -1;
     }
     arr1=scanarr(f1,p1);
-    if (arr2==NULL)
+    if (arr1==NULL)
     {
         printf("ERROR");
         return -1;

@@ -1,12 +1,12 @@
 all: array
 
 array: array12.o main_array12.o
-	gcc array12.o main_array12.o -o array -lm
+	gcc array12.o main_array12.o -o array
 
-array.o: array12.c array.h
+array12.o: array12.c array.h
 	gcc -c array12.c
 
-main_array.o: main_array12.c array.h
+main_array12.o: main_array12.c array.h
 	gcc -c main_array12.c
 
 clean:

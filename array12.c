@@ -1,3 +1,5 @@
+#include "array.h"
+#include <stdlib.h>
 double *combine(double *arr1, double *arr2, int len1, int len2, int *len3)
 {
     int i = 0;

@@ -24,7 +24,7 @@ double*scanarr(FILE*f,int *len)
     }
     return arr;
 }
-double* combine(arr1,arr2,arr3,*len1,*len2,*len3)
+double* combine(arr1,arr2,arr3,*len1,*len2)
 {
     int i=0,j=0;
     while(i<*len1 && j<*len2)

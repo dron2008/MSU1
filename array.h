@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-double* *scanarr(FILE*f,int *len);
-double* *combine(double *arr1,double *arr2,int len1,int len2,int *len3);
+double *scanarr(FILE*f,int *len);
+double *combine(double *arr1,double *arr2,int len1,int len2,int *len3);
 
 #endif

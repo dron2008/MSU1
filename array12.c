@@ -17,7 +17,7 @@ double*scanarr(FILE*f,int *len)
             if (arr==NULL)
             {
                 free(arr);
-                return NULL
+                return NULL;
             }
         }
         arr[*len-1]=current;

@@ -35,7 +35,7 @@ int main(void)
         return -1;
     }
     p3=p1+p2;
-    arr3=combine(arr1,arr2,arr3,*len1,*len2);
+    arr3=combine(arr1,arr2,arr3,*p1,*p2);
     for(int i=0;i<p3;i++)
     {
         printf("%lf ", arr3[i]);

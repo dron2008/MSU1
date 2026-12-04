@@ -31,9 +31,6 @@ int main(void)
     arr1 = scanarr(f1, p1);
     arr2 = scanarr(f2, p2);
 
-    fclose(f1);
-    fclose(f2);
-
     if (arr1 == NULL)
     {
         free(arr2);
@@ -52,10 +49,11 @@ int main(void)
     {
         free(arr1);
         free(arr2);
+        free(arr3);
         return -1;
     }
 
-    for (i = 0; i < *p3; i++)
+    for (i = 0; i < len3; i++)
         printf("%g ", arr3[i]);
 
     printf("\n");

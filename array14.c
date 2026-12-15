@@ -37,7 +37,7 @@ double *scanarr(FILE *f, int *len)
 int delete(double *arr,int len)
 {
    int j = 0;
-   for (int i = 0,i < *len, i++)
+   for (int i = 0; i < *len, i++)
    {
     if (arr[i] <= arr[0] && arr[j] >= arr[1])
     {

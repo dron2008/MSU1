@@ -10,7 +10,7 @@ int main(void)
     if (f == NULL)
         return -1;
 
-    arr = scanarr(f, int len);
+    arr = scanarr(f, &len);
 
     if (arr == NULL)
     {

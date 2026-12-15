@@ -1,6 +1,6 @@
 #include "array.h"
 #include <stdlib.h>
-double scanarr(FILE *f, int *len)
+double *scanarr(FILE *f, int *len)
 {
     double current = 0;
     int capacity = 2;

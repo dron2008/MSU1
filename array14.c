@@ -45,5 +45,5 @@ int delete(double *arr,int len)
         j++;
     }
    }
-   return j;
+   return j+1;
 }

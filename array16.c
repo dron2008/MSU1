@@ -34,3 +34,25 @@ double *scanarr(FILE *f, int *len)
 
     return arr;
 }
+int delete(double *arr, int len)
+{
+    if (len <=2)
+        return len;
+    int j = 1;
+    double previus = arr[0];
+    for (int i = 1; i < len - 1; i++)
+    {
+        double current = arr[i];
+        double next = arr[i+1];
+        if (current >= previuos || current >= next)
+        {
+            arr[j] = current;
+            j++;
+        }
+        previuos = current;
+    }
+    arr[j] = arr[len - 1]
+    j++;
+
+    return j;
+}

@@ -23,10 +23,10 @@ int main(void)
         free(arr);
         return -1;
     }
-    len = delete(double *arr, *len)
+    len = delete(double arr, len)
 
-    for (i = 0; i < len3; i++)
-        printf("%g ", arr3[i]);
+    for (i = 0; i < len; i++)
+        printf("%g ", arr[i]);
 
     printf("\n");
 

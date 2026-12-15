@@ -1,12 +1,12 @@
 #include "array.h"
 #include <stdlib.h>
-double scanarr(FILE *f, int len)
+double scanarr(FILE *f, int *len)
 {
     double current = 0;
     int capacity = 2;
     double *arr;
 
-    len = 0;
+    *len = 0;
 
     if (f == NULL)
         return NULL;
@@ -18,9 +18,9 @@ double scanarr(FILE *f, int len)
 
     while (fscanf(f, "%lf", &current) == 1)
     {
-        (len)++;
+        (*len)++;
 
-        if (capacity < len)
+        if (capacity < *len)
         {
             capacity = capacity * 2;
             arr = (double *)realloc(arr, capacity * sizeof(double));
@@ -29,7 +29,7 @@ double scanarr(FILE *f, int len)
                 return NULL;
         }
 
-        arr[len - 1] = current;
+        arr[*len - 1] = current;
     }
 
     return arr;
@@ -37,7 +37,7 @@ double scanarr(FILE *f, int len)
 int delete(double *arr,int len)
 {
    int j = 0;
-   for (int i = 0,i < len, i++)
+   for (int i = 0,i < *len, i++)
    {
     if (arr[i] <= arr[0] && arr[j] >= arr[1])
     {
@@ -45,5 +45,5 @@ int delete(double *arr,int len)
         j++;
     }
    }
-   return j+1;
+   return j;
 }

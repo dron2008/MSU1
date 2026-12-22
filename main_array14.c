@@ -2,7 +2,7 @@
 
 int main(void)
 {
-    int len = 0;
+    int len = 0, new_len;
     double *arr;
 
     FILE *f = fopen("input_data.txt", "r");
@@ -23,13 +23,18 @@ int main(void)
         free(arr);
         return -1;
     }
-    len = delete(double arr, len)
+    new_len = delete(arr, len);
 
-    for (i = 0; i < len; i++)
+    for (int i = 0; i < len; i++)
+    {
         printf("%g ", arr[i]);
-
+    }
     printf("\n");
-
+    for (int i = 0; i < new_len; i++)
+    {
+        printf("%g ", arr[i]);
+    }
+    printf("\n");
     free(arr);
     return 0;
 } 

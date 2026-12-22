@@ -34,16 +34,28 @@ double *scanarr(FILE *f, int *len)
 
     return arr;
 }
-int delete(double *arr,int len)
+int delete(double *arr, int len)
 {
-   int j = 0;
-   for (int i = 0; i < *len, i++)
-   {
-    if (arr[i] <= arr[0] && arr[j] >= arr[1])
+    double first = arr[0];
+    double second = arr[1];
+    double min = first;
+    double max = second;
+    int j = 0;
+
+    if (first > second)
     {
-        arr[j] = arr[i];
-        j++;
+        min = second;
+        max = first;
     }
-   }
-   return j;
+
+    for (int i = 0; i < len; i++)
+    {
+        if (arr[i] >= min && arr[i] <= max)
+        {
+            arr[j] = arr[i];
+            j++;
+        }
+    }
+
+    return j;
 }

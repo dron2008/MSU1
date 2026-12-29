@@ -1,102 +1,15 @@
-#include "sort.h"
-#include <math.h>
+#include "sort2.h"
 
-void print_arr(double *arr, int len, const char *str)
-{
-    printf("\n%s:\n", str);
-
-    for (int i = 0; i < len; i++)
-        printf("arr[%d] = %.2lf\n", i, arr[i]);
-
-    printf("\n");
-}
-
-void array_generate(double *arr, int len)
-{
-    double value;
-    srand(time(NULL));
-
-    for (int i = 0; i < len; i++)
-    {
-        value = ((rand() % (2 * MAX_ARRAY_VALUE + 1))
-                 - MAX_ARRAY_VALUE) * RAND_MULTIPLIER;
-
-        arr[i] = value;
-    }
-}
-
-int sort_check(double *arr, int len)
-{
-    for (int i = 0; i < len - 1; i++)
-    {
-        if (arr[i] > arr[i + 1])
-            return 0;
-    }
-
-    return 1;
-}
-
-double *scanarr(FILE *f, int *len)
-{
-    int capacity = 2, status;
-    double current;
-    double *arr, *temp;
-
-    *len = 0;
-    arr = (double *)malloc(capacity * sizeof(double));
-
-    if (arr == NULL)
-        return NULL;
-
-    while ((status = fscanf(f, "%lf", &current)) == 1)
-    {
-        if (*len == MAX_LEN || !isfinite(current))
-        {
-            free(arr);
-            return NULL;
-        }
-
-        if (*len == capacity)
-        {
-            capacity = capacity * 2;
-
-            if (capacity > MAX_LEN)
-                capacity = MAX_LEN;
-
-            temp = (double *)realloc(arr, capacity * sizeof(double));
-
-            if (temp == NULL)
-            {
-                free(arr);
-                return NULL;
-            }
-
-            arr = temp;
-        }
-
-        arr[*len] = current;
-        (*len)++;
-    }
-
-    if (status != EOF || ferror(f) || *len == 0)
-    {
-        free(arr);
-        return NULL;
-    }
-
-    return arr;
-}
-
-void sort(double *arr, int len)
+void bubble_sort(double *arr, int len)
 {
     int i, j, flag;
     double temp;
 
-    for (i = 0; i < len - 1; i++)
+    flag = 1;
+    for (i = 0; i < len - 1 && flag == 1; i++)
     {
         flag = 0;
-
-        for (j = 0; j < len - i - 1; j++)
+        for (j = 0; j < len - 1 - i; j++)
         {
             if (arr[j] > arr[j + 1])
             {
@@ -106,8 +19,89 @@ void sort(double *arr, int len)
                 flag = 1;
             }
         }
-
-        if (flag == 0)
-            break;
     }
+}
+
+int sort_check(double *arr, int len)
+{
+    int i;
+
+    for (i = 0; i < len - 1; i++)
+    {
+        if (arr[i] > arr[i + 1])
+            return 0;
+    }
+    return 1;
+}
+
+double *scanarr(FILE *f, int *len)
+{
+    int size = 2;
+    double *arr, *temp;
+    double x;
+
+    *len = 0;
+    arr = malloc(size * sizeof(double));
+    if (arr == NULL)
+        return NULL;
+
+    while (fscanf(f, "%lf", &x) == 1)
+    {
+        if (*len == MAX_LEN)
+        {
+            free(arr);
+            return NULL;
+        }
+        if (isfinite(x) == 0)
+        {
+            free(arr);
+            return NULL;
+        }
+
+        if (*len == size)
+        {
+            size = 2 * size;
+            temp = realloc(arr, size * sizeof(double));
+            if (temp == NULL)
+            {
+                free(arr);
+                return NULL;
+            }
+            arr = temp;
+        }
+        arr[*len] = x;
+        (*len)++;
+    }
+
+    if (*len > 0 && feof(f) != 0 && ferror(f) == 0)
+        return arr;
+
+    free(arr);
+    return NULL;
+}
+
+double *generate(int len)
+{
+    int i;
+    double *arr;
+
+    arr = malloc(len * sizeof(double));
+    if (arr == NULL)
+        return NULL;
+
+    for (i = 0; i < len; i++)
+        arr[i] = (rand() % 20001 - 10000) / 100.0;
+
+    return arr;
+}
+
+void print_arr(double *arr, int len)
+{
+    int i;
+
+    for (i = 0; i < len && i < 10; i++)
+        printf("%g ", arr[i]);
+    if (len > 10)
+        printf("...");
+    printf("\n");
 }
